@@ -1,8 +1,6 @@
-#!/Users/maxime/Documents/dev_python/adventOfCode/2026/.venv/bin/python3
-# -*- coding: utf-8 -*-
-import re
+#!/Users/maxime/Documents/dev_python/adventOfCode/2026/.venv/bin/python3.15
 import sys
 from aocd.cookies import scrape_session_tokens
 if __name__ == '__main__':
-    sys.argv[0] = re.sub(r'(-script\.pyw|\.exe)?$', '', sys.argv[0])
+    sys.argv[0] = sys.argv[0].removesuffix('.exe')
     sys.exit(scrape_session_tokens())
