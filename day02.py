@@ -5,13 +5,13 @@ def parse(texte: str):
     #return texte.strip().splitlines()
     return texte
 
-COULEURS = "roygbv"
+PROGRAM = "roygbv"
 
-def part1(program: str) -> int:
+def part1(data: str) -> int:
     pos = 0          # le robot démarre sur r (indice 0)
     total = 0
-    for c in program:
-        cible = COULEURS.index(c)
+    for c in data:
+        cible = PROGRAM.index(c) #Index donne la position de la lettre
         distance = (cible - pos - 1) % 6 + 1
         total += distance
         pos = cible
@@ -23,8 +23,12 @@ def part2(data) -> int:
 
 if __name__ == "__main__":
     ex = parse(EXEMPLE)
-    assert part1(ex) == 11
+    assert part1(PROGRAM) == 11
+    assert part1("obbvb") == 16
+    assert part1("roygbv") == 11
+    assert part1("vbgyor") == 30
+    assert part1("vvvvvv") == 35
 
-    data = parse(get_data(day=1, year=2026))
+    data = parse(get_data(day=2, year=2026))
     print("Partie 1 :", part1(data))
     print("Partie 2 :", part2(data))
